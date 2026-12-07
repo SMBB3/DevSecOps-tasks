@@ -1,0 +1,14 @@
+#cloud-config
+# Вставьте содержимое deploy_key.pub вместо PUBLIC_KEY_HERE
+users:
+  - default
+  - name: deploy
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - PUBLIC_KEY_HERE
+packages:
+  - ca-certificates
+  - curl
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - usermod -aG docker deploy
